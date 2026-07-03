@@ -107,7 +107,6 @@ flex/
 4. **Access the application**
    - Student Portal: `http://localhost:8080/student`
    - Teacher Portal: `http://localhost:8080/teacher`
-   - Captive Portal: `http://localhost:8080/captive-portal`
 
 ## ⚙️ Configuration
 
