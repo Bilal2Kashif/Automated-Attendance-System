@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+    <meta name="mobile-web-app-capable" content="yes"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <title>Flex — Student</title>
+    <style>
+        /* ── Reset & Base ─────────────────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --navy-deep:    #0A1628;
+            --navy-surface: #112240;
+            --navy-card:    #1A2F50;
+            --accent:       #2D7DD2;
+            --accent-bright:#4A9AE8;
+            --text-primary: #FFFFFF;
+            --text-secondary:#A8B8CC;
+            --text-muted:   #6B7F94;
+            --border:       #1E3A5F;
+            --danger:       #E05555;
+            --warning:      #F0C040;
+            --success:      #3ACA6A;
+            --radius:       12px;
+        }
+
+        html, body {
+            min-height: 100vh;
+            background: var(--navy-deep);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        /* ── Card ─────────────────────────────────────────────────────────── */
+        .card {
+            background: var(--navy-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            width: min(100%, 400px);
+            margin: 24px 16px;
+            box-shadow: 0 8px 40px #00000055;
+        }
+
+        /* ── Header ───────────────────────────────────────────────────────── */
+        .logo {
+            text-align: center;
+            font-size: 2.4rem; font-weight: 900; letter-spacing: -1px;
+            color: var(--accent-bright);
+            margin-bottom: 4px;
+        }
+        .logo span { color: var(--text-primary); }
+        .subtitle {
+            text-align: center;
+            font-size: 0.82rem; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: .08em;
+            margin-bottom: 32px;
+        }
+
+        /* ── Form ─────────────────────────────────────────────────────────── */
+        .field { margin-bottom: 18px; }
+        label { display: block; font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 7px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+
+        input {
+            width: 100%;
+            background: var(--navy-card);
+            border: 1.5px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 16px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color .2s;
+            -webkit-appearance: none;
+            min-height: 56px;
+        }
+        input:focus  { border-color: var(--accent-bright); }
+        input#pin-input {
+            font-size: 2rem; letter-spacing: 10px; text-align: center;
+            font-weight: 700; font-variant-numeric: tabular-nums;
+        }
+        input::placeholder { color: var(--text-muted); }
+
+        /* ── Submit Button ────────────────────────────────────────────────── */
+        .submit-btn {
+            width: 100%; padding: 16px;
+            background: var(--accent); color: #fff;
+            border: none; border-radius: 8px;
+            font-size: 1.05rem; font-weight: 700;
+            cursor: pointer; transition: background .2s;
+            margin-top: 4px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .submit-btn:hover:not(:disabled) { background: var(--accent-bright); }
+        .submit-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+        /* ── Status Message ───────────────────────────────────────────────── */
+        .status-area {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 0.95rem; font-weight: 600; text-align: center;
+            line-height: 1.5;
+            min-height: 54px; display: flex; align-items: center; justify-content: center;
+            background: var(--navy-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            transition: all .3s;
+        }
+        .status-area.info    { color: var(--text-secondary); border-color: var(--border); }
+        .status-area.pending { color: var(--accent-bright);  border-color: var(--accent); background: #1A2F50; }
+        .status-area.success { color: var(--success);        border-color: var(--success); background: #0A2010; }
+        .status-area.error   { color: var(--danger);         border-color: var(--danger);  background: #2A0808; }
+        .status-area.warning { color: var(--warning);        border-color: var(--warning); background: #1A1400; }
+        .status-area.absent  { color: var(--danger);         border-color: var(--danger);  background: #2A0808; }
+
+        /* ── Spinner ──────────────────────────────────────────────────────── */
+        .spinner {
+            width: 20px; height: 20px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent-bright);
+            border-radius: 50%;
+            animation: spin .7s linear infinite;
+            display: inline-block; margin-right: 8px; vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Footer ───────────────────────────────────────────────────────── */
+        .footer { text-align: center; color: var(--text-muted); font-size: 0.75rem; margin-top: 12px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo">flex<span>.</span></div>
+    <div class="subtitle">Attendance System</div>
+
+    <div id="form-section">
+        <div class="field">
+            <label for="roll-input">Roll Number</label>
+            <input id="roll-input" type="text" placeholder="e.g. 24L3007"
+                   autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false"/>
+        </div>
+
+        <div class="field">
+            <label for="pin-input">PIN (announced by teacher)</label>
+            <input id="pin-input" type="tel" inputmode="numeric" maxlength="4" placeholder="----"/>
+        </div>
+
+        <button class="submit-btn" id="submit-btn" onclick="submitAttendance()">Submit Attendance</button>
+    </div>
+
+    <div class="status-area info" id="status-area">
+        Enter your roll number and the PIN announced by your teacher.
+    </div>
+</div>
+
+<div class="footer">Flex Attendance System &mdash; Offline Only</div>
+
+<script>
+    // ── Constants ─────────────────────────────────────────────────────────────────
+    const POLL_INTERVAL_MS = 3000;
+
+    // ── State ─────────────────────────────────────────────────────────────────────
+    let submitted      = false;
+    let pollTimer      = null;
+    let myRollNumber   = null;
+
+    // ── Device Fingerprint ────────────────────────────────────────────────────────
+    function buildFingerprint() {
+        const parts = [
+            navigator.userAgent,
+            screen.width + 'x' + screen.height,
+            navigator.language,
+            Intl.DateTimeFormat().resolvedOptions().timeZone
+        ].join('|');
+        // Simple djb2-style hash — no crypto needed, just a quick identifier
+        let hash = 5381;
+        for (let i = 0; i < parts.length; i++) {
+            hash = ((hash << 5) + hash) ^ parts.charCodeAt(i);
+            hash = hash & hash; // force 32-bit
+        }
+        return Math.abs(hash).toString(16);
+    }
+
+    function normalizeRoll(raw) {
+        const compact = raw.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        const m = compact.match(/^(\d{2})([A-Z])(\d{4})$/);
+        if (!m) return null;
+        return `${m[1]}${m[2]}${m[3]}`; // always returns e.g. 24L3007
+    }
+
+
+    // ── Restore saved roll number ──────────────────────────────────────────────────
+    const savedRoll = localStorage.getItem('flex_roll');
+    if (savedRoll) {
+        document.getElementById('roll-input').value = savedRoll;
+        document.getElementById('pin-input').focus();
+    }
+
+    // ── Submit ────────────────────────────────────────────────────────────────────
+    async function submitAttendance() {
+        const rollRaw  = document.getElementById('roll-input').value.trim();
+        const pin      = document.getElementById('pin-input').value.trim();
+        const rollNorm = normalizeRoll(rollRaw);
+
+        if (!rollRaw)  { setStatus('Please enter your roll number.', 'error'); return; }
+        if (!rollNorm) { setStatus('Invalid roll number. Use format: 24L3007', 'error'); return; }
+        if (!pin)     { setStatus('Please enter the PIN.', 'error'); return; }
+        if (pin.length !== 4 || !/^\d{4}$/.test(pin)) {
+            setStatus('PIN must be exactly 4 digits.', 'error'); return;
+        }
+
+        myRollNumber = rollNorm;
+        localStorage.setItem('flex_roll', rollNorm);
+        setSubmitting(true);
+        setStatus('<span class="spinner"></span>Submitting…', 'pending');
+
+        try {
+            const res  = await fetch('/api/session/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    rollNumber:        rollNorm,
+                    pin:               pin,
+                    deviceFingerprint: buildFingerprint()
+                })
+            });
+            const body = await res.json();
+
+            if (body.success) {
+                submitted = true;
+                lockForm();
+                setStatus('✓ Submitted — Waiting for teacher to confirm.', 'pending');
+                if (navigator.vibrate) navigator.vibrate(200);
+                startPolling();
+            } else {
+                setSubmitting(false);
+                const msg = body.message || 'Something went wrong.';
+                if (msg.includes('No active session')) {
+                    setStatus('Session has ended. Please see your teacher.', 'warning');
+                } else if (msg.includes('window has closed')) {
+                    setStatus('Session has ended. Please see your teacher.', 'warning');
+                } else if (msg.includes('already') || msg.includes('device')) {
+                    setStatus(msg, 'warning');
+                } else if (msg.includes('Incorrect PIN')) {
+                    // Clear PIN and let them re-enter
+                    document.getElementById('pin-input').value = '';
+                    document.getElementById('pin-input').focus();
+                    setStatus('Wrong PIN — please try again.', 'error');
+                } else {
+                    setStatus(msg, 'error');
+                }
+            }
+        } catch (e) {
+            setSubmitting(false);
+            setStatus('Network error. Are you connected to the class hotspot?', 'error');
+        }
+    }
+
+    // ── Polling ───────────────────────────────────────────────────────────────────
+    function startPolling() {
+        pollTimer = setInterval(checkConfirmation, POLL_INTERVAL_MS);
+    }
+
+    async function checkConfirmation() {
+        if (!submitted || !myRollNumber) return;
+        try {
+            const res  = await fetch('/api/session/status');
+            const body = await res.json();
+            const data = body.data;
+            if (!data || !data.confirmed) return;
+
+            // Session confirmed — find my status
+            clearInterval(pollTimer);
+            const me = (data.students || []).find(s => normalizeRoll(s.rollNumber) === myRollNumber);
+            if (!me) {
+                setStatus('✓ Attendance confirmed.', 'success');
+                return;
+            }
+            if (me.status === 'PRESENT') {
+                setStatus('✓ Present — Attendance confirmed.', 'success');
+            } else {
+                setStatus('✗ Absent — Please see your teacher.', 'absent');
+            }
+        } catch {
+            // Network blip — keep polling
+        }
+    }
+
+    // ── UI Helpers ────────────────────────────────────────────────────────────────
+    function setStatus(html, type) {
+        const el = document.getElementById('status-area');
+        el.innerHTML  = html;
+        el.className  = 'status-area ' + (type || 'info');
+    }
+
+    function setSubmitting(isSubmitting) {
+        document.getElementById('submit-btn').disabled = isSubmitting;
+    }
+
+    function lockForm() {
+        document.getElementById('roll-input').disabled = true;
+        document.getElementById('pin-input').disabled  = true;
+        document.getElementById('submit-btn').disabled = true;
+    }
+
+    // ── Enter key support ─────────────────────────────────────────────────────────
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !submitted) submitAttendance();
+    });
+
+    // ── Auto-format roll number ───────────────────────────────────────────────────
+    document.getElementById('roll-input').addEventListener('input', function() {
+        const norm = normalizeRoll(this.value);
+        if (norm) {
+            const pos = this.selectionStart;
+            this.value = norm;
+            // Only snap cursor to end if user isn't mid-typing
+            if (pos >= this.value.length) this.setSelectionRange(norm.length, norm.length);
+        } else {
+            this.value = this.value.toUpperCase();
+        }
+    });
+
+    // ── PIN: digits only + auto-submit at 4 ──────────────────────────────────────
+    document.getElementById('pin-input').addEventListener('input', function() {
+        this.value = this.value.replace(/\D/g, '').slice(0, 4);
+        if (this.value.length === 4 && !submitted) submitAttendance();
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+{
+  "2026-05-19" : [ {
+    "serialNumber" : 1,
+    "rollNumber" : "23L3007",
+    "name" : "Muhammad Abdullah Haider",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 2,
+    "rollNumber" : "23L3077",
+    "name" : "Muhammad Manan",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 3,
+    "rollNumber" : "23L3094",
+    "name" : "Muhammad Ahmad",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 4,
+    "rollNumber" : "23L3097",
+    "name" : "Abdul Muiz",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 5,
+    "rollNumber" : "23L3102",
+    "name" : "Muhammad Hassan",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 6,
+    "rollNumber" : "24I3023",
+    "name" : "Ali Saad",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 7,
+    "rollNumber" : "24I3078",
+    "name" : "Muhammad Umar Ashraf",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 8,
+    "rollNumber" : "24L2551",
+    "name" : "Hamna Faisal",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 9,
+    "rollNumber" : "24L3003",
+    "name" : "Adina Saqib",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 10,
+    "rollNumber" : "24L3008",
+    "name" : "Eman Fatima",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 11,
+    "rollNumber" : "24L3010",
+    "name" : "Ahmad Abrar",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 12,
+    "rollNumber" : "24L3011",
+    "name" : "Muhammad Moiz Dil",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 13,
+    "rollNumber" : "24L3012",
+    "name" : "Abdul Moez",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 14,
+    "rollNumber" : "24L3018",
+    "name" : "Muhammad Talha Hamid",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 15,
+    "rollNumber" : "24L3027",
+    "name" : "Fatima Kamran",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 16,
+    "rollNumber" : "24L3031",
+    "name" : "Ahmed Akhtar",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 17,
+    "rollNumber" : "24L3034",
+    "name" : "Muhammad Hammad Mushtaq",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 18,
+    "rollNumber" : "24L3035",
+    "name" : "Muhammad Waleed",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 19,
+    "rollNumber" : "24L3036",
+    "name" : "Bilal Kashif",
+    "status" : "PRESENT"
+  }, {
+    "serialNumber" : 20,
+    "rollNumber" : "24L3037",
+    "name" : "Mahrukh Rehman",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 21,
+    "rollNumber" : "24L3049",
+    "name" : "Ahmad Ali Khan",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 22,
+    "rollNumber" : "24L3050",
+    "name" : "Saad Mehmood Athar",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 23,
+    "rollNumber" : "24L3051",
+    "name" : "Mustafa Salman Ahmed",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 24,
+    "rollNumber" : "24L3052",
+    "name" : "Ramsha Khalid",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 25,
+    "rollNumber" : "24L3054",
+    "name" : "Muhammad Hanzala Siddique",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 26,
+    "rollNumber" : "24L3057",
+    "name" : "Muhammad Shahzaib Zia",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 27,
+    "rollNumber" : "24L3060",
+    "name" : "Muhammad Moeed Amir",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 28,
+    "rollNumber" : "24L3061",
+    "name" : "Abdullah Tahir",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 29,
+    "rollNumber" : "24L3067",
+    "name" : "Sheikh Muhammad Ammar Arif",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 30,
+    "rollNumber" : "24L3068",
+    "name" : "Zuhar Faisal",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 31,
+    "rollNumber" : "24L3072",
+    "name" : "Suleman Ahmed",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 32,
+    "rollNumber" : "24L3078",
+    "name" : "Zainab Sharif",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 33,
+    "rollNumber" : "24L3079",
+    "name" : "Maryam Bint E Ashfaq",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 34,
+    "rollNumber" : "24L3081",
+    "name" : "Shahzaib Saeed",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 35,
+    "rollNumber" : "24L3083",
+    "name" : "Areeba Iqbal",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 36,
+    "rollNumber" : "24L3088",
+    "name" : "Kashif Abbas",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 37,
+    "rollNumber" : "24L3089",
+    "name" : "Asadullah Nasir",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 38,
+    "rollNumber" : "24L3090",
+    "name" : "Bilal Ahmad",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 39,
+    "rollNumber" : "24L3093",
+    "name" : "Rabia",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 40,
+    "rollNumber" : "24L3096",
+    "name" : "Anoosha Rizwan Vohra",
+    "status" : "ABSENT"
+  }, {
+    "serialNumber" : 41,
+    "rollNumber" : "24L3097",
+    "name" : "Manumha Nadeem",
+    "status" : "ABSENT"
+  } ]
+}
